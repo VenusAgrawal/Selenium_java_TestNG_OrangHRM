@@ -1,0 +1,163 @@
+Base URL : https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+
+Test Cases
+----------
+
+1. Login with valid credentials:
+	# Open the OrangHRM login page.
+	# Enter valid credentials
+	# click login button
+	# verify successful login by checking the dashboard page title
+	# Logout user
+
+2. Login with invalid credentials:-
+	# Open the OrangHRM login page.
+	# Enter invalid credentials
+	# click login button
+	# verify unsuccessful login by checking the message "invalid credentials"
+	# Logout
+
+3. Add Employee Test Case:
+	# Login to OrangHRM
+	# Navigate to the "PIM" menu and select "Add Employee"
+	# Fill in the required details (eg. firstname, lastname)
+	# Upload an Image by using AutoIt plugin and create exe file and used in the code
+	# Click save button
+	# Verify that the employee is successfully added by checking the employee list for 	Personal details
+	# Logout the user
+
+4. Search Employee Test Case by name:
+	# Login to OrangHRM
+	# Navigate to the "PIM" menu and select "Employee List"
+	# Enter search criteria ( eg. by Employee name)
+	# Click the Search button
+	# Verify that the record is found
+	# Logout the user 
+
+5. Search Employee Test Case by Employee Id:
+	# Login to OrangHRM
+	# Navigate to the "PIM" menu and select "Employee List"
+	# Enter search criteria ( eg. by Employee Id)
+	# Click the Search button
+	# Verify employee id in search result
+	# Logout the user 
+	
+6. Upload a file
+	# Login to OrangHRM
+	# Navigate to the "PIM" menu and select "Employee List"
+	# Select "Configuration" tab
+	# From the list select "Data Import"
+	# Click the "Browse" button
+	# Use AtoIt to select the file from desktop 
+	# Click "Upload" button
+	# Logout
+	
+7. Delete Employee Test Case:
+	# Login to OrangHRM
+	# Navigate to the "PIM" menu and select "Employee List"
+	# Enter search criteria ( eg. by Employee name)
+	# Click the Search button
+	# Verify that the record is found
+	# Click to the delete icon in hte records found table
+	# Click "yes,Delete" in the popup confirmation window
+	# Verify by checking "No Records found" text after deleting the particular Employee
+	# Logout the user 
+	
+8. Print Employee List in the terminal Test Case by name:
+	# Login to OrangHRM
+	# Navigate to the "PIM" menu and select "Employee List"
+	# Getting the list of emmployees and print them on terminal, pagination is used for multiple pages.
+	# Logout
+	
+9. Apply Leave Test case:
+	# Login to OrangHRM
+	# Navigate to the "Leave" menu and select "Apply"
+	# Select "CAN-FMLA" option from drop down
+	# select dates
+	# Enter Comment
+	# Click on Apply button
+	# Logout
+ 
+-------------------------------------------------------------------------------------
+AutoIt
+------
+
+1. Finder Tool
+	https://www.autoitscript.com/cgi-bin/getfile.pl?autoit3/autoit-v3-setup.zip
+
+2. AutoIt Script Editor
+	https://www.autoitscript.com/site/autoit-script-editor/downloads/
+
+	Invoke AutoIt
+	Invoke AutoIt Script Editor
+
+	1 Write script to upload file
+
+	We need to write script to upload file so we will use some method of AutoIt.
+	Each method will have some own functionality
+
+	ControlFocus-This will give focus on the window
+
+	ControlSetText-This will set the file path
+
+	ControlClick-This will click on button
+
+	2 Compile script and create exe
+	3 Use exe in selenium code
+
+----------------------------------------------------------------------------------------
+How to use Autoid to upload file from the our desktop files
+1. open Auotid finder
+	* take the finder tool icon on the required element of the window by dragging and leave it on the required item.
+	* then take the title and class+interface
+	
+2.Now open SciTe window
+ 	Write Script as follows
+	ControlFocus("Open", "", "Edit1")
+	----explanation----
+	controlfocus is used when the desktop window open to select the file 
+	so "open" is the title we grab from finder tool
+	and "Edit1" is the class+interface value from finder tool
+	-------------------------
+	
+	ControlSetText("Open", "", "Edit1", "C:\Users\Venus\Desktop\photo_random.jpg")
+	---------Explanation----------
+	controlsettext is used after we detect the focus on the desktop window to enter the file path
+	so "open" is the title we grab from finder tool
+	and "Edit1" is the class+interface value from finder tool by dragging the finder tool icon to the open button
+	and we give the complete address of the file to be uploaded
+	
+	ControlClick("Open", "", "Button1")
+	-----Explanation-------
+	now after giving the file address we have to click on the open button
+	so "open" is the title we grab from finder tool
+	and "Button" is the class+interface value from finder tool by dragging the finder tool icon to the open button
+	
+3. Save the file on the Scite window after writing above code to the same folder of the project
+4. select Compile from TOOLS tab on the Scite window 
+5. select output type: exe
+6. select output arch: compile x64 version
+7. click compile script button
+	than the exe file with same name is created on the same folder
+	
+-------------------------------------------------------------------------------------------------
+Page Object Model (POM) Design Pattern
+--------------------------------
+
+What is the Page Object Model (POM)?
+
+Page Object Model is a design pattern in test automation to create an Object Repository for web UI elements. 
+Every web page in the WEB application should have a corresponding page class. 
+
+This Page class will find the WebElements and also may contain page methods which perform operations on those WebElements.
+
+Page Classes (Locators) + Test Cases (Test Scripts)
+
+Benefits of POM 
+---------------
+Duplication of Code
+
+Code Maintenance
+
+Test cases become short and optimized as you will be able to reuse page object methods in the POM.
+---------------------------------------------------------------------------------------------------
